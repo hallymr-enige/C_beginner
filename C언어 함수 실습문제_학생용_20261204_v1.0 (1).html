@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C언어 함수 실습문제 (학생용)</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--sub:#5b6676;--line:#dde2ea;--accent:#2f5fd0;--code:#10151f;--codeink:#e6edf7;--ok:#1d7a4a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;margin:0 0 6px}.badge{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--accent);color:#fff;vertical-align:middle;margin-left:8px}
+.badge.t{background:#a23b2a}.meta{color:var(--sub);font-size:14px;margin-bottom:22px}
+h2{font-size:20px;margin:40px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.note{background:#eef3ff;border:1px solid #cfdcff;border-radius:10px;padding:12px 16px;margin:12px 0}
+.note.warn{background:#fff6e8;border-color:#f2d9a8}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0}
+.prob h3{margin:0 0 6px;font-size:17px}.prob h3 .no{color:var(--accent);margin-right:6px}
+p{margin:6px 0}code{font-family:"JetBrains Mono","D2Coding",Consolas,Menlo,monospace;font-size:.92em;background:#eceff4;padding:1px 5px;border-radius:4px}
+.codebox{margin:10px 0;border-radius:10px;overflow:hidden;background:var(--code)}
+.cb-head{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 14px;background:#1b2332;color:#9fb0c8;font-size:12.5px}
+.copy-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #3a4760;background:#243047;color:#dbe6f6;border-radius:7px;padding:4px 10px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.copy-btn:hover{background:#2e3d5a}.copy-btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.codebox pre{margin:0;padding:12px 14px;overflow-x:auto;color:var(--codeink)}
+.codebox pre code{background:none;padding:0;color:inherit;font-size:13.5px;line-height:1.55}
+.exbox{margin:8px 0 2px;border:1px dashed var(--line);border-radius:8px;background:#fafbfc}
+.ex-head{font-size:12px;color:var(--sub);padding:5px 12px 0}.exbox pre{margin:0;padding:2px 12px 8px;font-family:"JetBrains Mono","D2Coding",Consolas,Menlo,monospace;font-size:13px;white-space:pre-wrap}
+details.ans{margin:10px 0 0;border:1px solid #f0c8c0;border-radius:10px;background:#fff7f5}
+details.ans summary{cursor:pointer;padding:8px 14px;font-weight:700;color:#a23b2a}
+details.ans .in{padding:0 14px 12px}.concept{color:var(--sub);font-size:14px;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}th{background:#f0f3f8}
+ul{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+@media print{body{background:#fff}.copy-btn{display:none}details.ans{display:block}.prob{break-inside:avoid}}
+</style></head><body><div class="wrap"><h1>C언어 함수 실습문제<span class="badge">학생용</span></h1><div class="meta">2026-12-04 · v1.0 · 총 20문제 (Part A 7 · Part B 3 · Part C 10)</div><div class="note"><b>이렇게 하세요.</b> 각 문제의 코드 상자 오른쪽 위 <b>복사</b> 버튼을 누르고 <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">OnlineGDB</a>에 붙여 넣으세요. 언어(Language)는 <b>C</b>를 선택합니다(C (TurboC)는 선택하지 않습니다). 입력이 있는 문제는 실행 후 아래쪽 입력 칸에 값을 넣습니다. 실행 결과가 "실행 예시"와 같으면 통과입니다.</div><div class="note warn"><b>참고.</b> 수학 함수(<code>sqrt</code>, <code>pow</code> 등)에서 <code>undefined reference</code> 오류가 나면 OnlineGDB의 Extra Compiler Flags에 <code>-lm</code>을 넣고 다시 실행하세요.</div><h2>Part A. 제공된 함수 호출하기 (문제 1~7)</h2><p>함수는 이미 만들어져 있습니다. 함수는 고치지 말고 <code>main</code> 안의 <code>// TODO</code> 부분만 채웁니다. TODO를 채우기 전에는 결과가 0이나 빈 화면으로 나옵니다.</p><div class="prob"><h3><span class="no">문제 1.</span>두 수의 합 (기본)</h3><p>두 정수를 입력받아 <code>add</code> 함수로 합을 구해 출력하세요.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main(void) {
+    int x, y, result = 0;
+    scanf(&quot;%d %d&quot;, &amp;x, &amp;y);
+
+    // TODO: add 함수를 호출해 결과를 result에 저장
+
+    printf(&quot;합: %d\n&quot;, result);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>3 5
+합: 8</pre></div></div><div class="prob"><h3><span class="no">문제 2.</span>세 수 중 가장 큰 수 (기본)</h3><p><code>max2</code>는 두 수 중 큰 수를 돌려줍니다. 이 함수를 두 번 호출해 세 정수 중 가장 큰 수를 출력하세요. 먼저 x와 y 중 큰 수를 temp에 저장하고, 그다음 temp와 z를 비교합니다.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int max2(int a, int b) {
+    if (a &gt; b)
+        return a;
+    return b;
+}
+
+int main(void) {
+    int x, y, z, temp = 0, biggest = 0;
+    scanf(&quot;%d %d %d&quot;, &amp;x, &amp;y, &amp;z);
+
+    // TODO 1: max2를 호출해 x와 y 중 큰 수를 temp에 저장
+
+    // TODO 2: max2를 호출해 temp와 z 중 큰 수를 biggest에 저장
+
+    printf(&quot;가장 큰 수: %d\n&quot;, biggest);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>4 9 2
+가장 큰 수: 9</pre></div></div><div class="prob"><h3><span class="no">문제 3.</span>섭씨를 화씨로 (기본)</h3><p>섭씨 온도를 실수로 입력받아 <code>c_to_f</code> 함수로 화씨 온도를 구해 fahrenheit에 저장하세요. 출력은 주어져 있습니다.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+double c_to_f(double c) {
+    return c * 9.0 / 5.0 + 32.0;
+}
+
+int main(void) {
+    double celsius, fahrenheit = 0;
+    scanf(&quot;%lf&quot;, &amp;celsius);
+
+    // TODO: c_to_f를 호출해 결과를 fahrenheit에 저장
+
+    printf(&quot;화씨: %.1f\n&quot;, fahrenheit);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>37
+화씨: 98.6</pre></div></div><div class="prob"><h3><span class="no">문제 4.</span>짝수와 홀수 (기본)</h3><p><code>is_even</code>은 짝수이면 1, 홀수이면 0을 돌려줍니다. 1부터 5까지 각 수가 짝수인지 홀수인지 출력하세요. 함수의 리턴값을 <code>if</code> 조건에 사용합니다.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int is_even(int n) {
+    if (n % 2 == 0)
+        return 1;
+    return 0;
+}
+
+int main(void) {
+    for (int i = 1; i &lt;= 5; i++) {
+        // TODO: is_even(i)의 결과에 따라 &quot;1: 홀수&quot; 또는 &quot;2: 짝수&quot; 형식으로 출력
+    }
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>1: 홀수
+2: 짝수
+3: 홀수
+4: 짝수
+5: 홀수</pre></div></div><div class="prob"><h3><span class="no">문제 5.</span>별 삼각형 (기본, 리턴값 없는 함수)</h3><p><code>print_stars</code>는 별을 n개 출력하고 줄을 바꿉니다. 리턴값이 없는(<code>void</code>) 함수입니다. 줄 수를 입력받아 별 삼각형을 출력하세요.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+void print_stars(int n) {
+    for (int i = 0; i &lt; n; i++)
+        printf(&quot;*&quot;);
+    printf(&quot;\n&quot;);
+}
+
+int main(void) {
+    int lines;
+    scanf(&quot;%d&quot;, &amp;lines);
+
+    // TODO: 반복문 안에서 print_stars를 호출해 삼각형 출력
+
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>4
+*
+**
+***
+****</pre></div></div><div class="prob"><h3><span class="no">문제 6.</span>점수 합계와 평균 (배열)</h3><p><code>sum_array</code>는 배열과 배열의 크기를 받아 모든 원소의 합을 돌려줍니다. 5명의 점수가 든 배열을 함수에 넘겨 합계와 평균을 출력하세요. 배열을 넘길 때는 배열 이름만 씁니다.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+int sum_array(int arr[], int size) {
+    int sum = 0;
+    for (int i = 0; i &lt; size; i++)
+        sum += arr[i];
+    return sum;
+}
+
+int main(void) {
+    int scores[5] = {80, 95, 70, 85, 90};
+    int total = 0;
+
+    // TODO: sum_array를 호출해 total에 합계를 저장
+
+    printf(&quot;합계: %d\n&quot;, total);
+    printf(&quot;평균: %.1f\n&quot;, total / 5.0);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>합계: 420
+평균: 84.0</pre></div></div><div class="prob"><h3><span class="no">문제 7.</span>평균과 학점 (종합)</h3><p>함수 두 개가 주어집니다. 세 과목 점수를 입력받아 <code>average</code>로 평균을 구하고, 그 평균을 <code>get_grade</code>에 넘겨 학점을 구하세요. 한 함수의 리턴값이 다른 함수의 인수가 됩니다.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+double average(int a, int b, int c) {
+    return (a + b + c) / 3.0;
+}
+
+char get_grade(double avg) {
+    if (avg &gt;= 90) return &#x27;A&#x27;;
+    if (avg &gt;= 80) return &#x27;B&#x27;;
+    if (avg &gt;= 70) return &#x27;C&#x27;;
+    return &#x27;F&#x27;;
+}
+
+int main(void) {
+    int kor, eng, math;
+    double avg = 0;
+    char grade = &#x27;?&#x27;;
+    scanf(&quot;%d %d %d&quot;, &amp;kor, &amp;eng, &amp;math);
+
+    // TODO: average와 get_grade를 차례로 호출해 avg와 grade를 구하기
+
+    printf(&quot;평균: %.1f\n&quot;, avg);
+    printf(&quot;학점: %c\n&quot;, grade);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>90 80 85
+평균: 85.0
+학점: B</pre></div></div><h2>Part B. 함수 직접 만들기 (문제 8~10)</h2><p>함수도 직접 만들고 호출도 직접 합니다. <code>// TODO 1</code>에는 함수 전체(리턴 타입, 이름, 매개변수, 몸체)를, <code>// TODO 2</code>에는 <code>main</code> 안에서 그 함수를 호출하는 코드를 작성합니다. 출력 부분은 주어져 있으니 고치지 마세요.</p><div class="prob"><h3><span class="no">문제 8.</span>제곱 구하기 (기본)</h3><p>정수 하나를 받아 그 수의 제곱을 돌려주는 <code>square</code> 함수를 직접 만들고(TODO 1), <code>main</code>에서 호출해(TODO 2) 결과를 출력하세요. 함수는 리턴 타입, 이름, 매개변수, 몸체까지 전체를 씁니다.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+// TODO 1: square 함수를 여기에 작성
+//  - 매개변수: 정수 1개
+//  - 리턴값: 그 수의 제곱(정수)
+
+int main(void) {
+    int x, result = 0;
+    scanf(&quot;%d&quot;, &amp;x);
+
+    // TODO 2: square 함수를 호출해 x의 제곱을 result에 저장
+
+    printf(&quot;%d의 제곱: %d\n&quot;, x, result);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>7
+7의 제곱: 49</pre></div></div><div class="prob"><h3><span class="no">문제 9.</span>절댓값 구하기 (기본)</h3><p>정수 하나를 받아 절댓값을 돌려주는 <code>abs_value</code> 함수를 직접 만들고(TODO 1), <code>main</code>에서 호출해(TODO 2) 결과를 출력하세요.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+// TODO 1: abs_value 함수를 여기에 작성
+//  - 매개변수: 정수 1개
+//  - 리턴값: 그 수의 절댓값(정수)
+
+int main(void) {
+    int x, result = 0;
+    scanf(&quot;%d&quot;, &amp;x);
+
+    // TODO 2: abs_value 함수를 호출해 x의 절댓값을 result에 저장
+
+    printf(&quot;절댓값: %d\n&quot;, result);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>-12
+절댓값: 12</pre></div></div><div class="prob"><h3><span class="no">문제 10.</span>두 변수의 값 바꾸기 (포인터)</h3><p>두 정수 변수의 주소를 받아 값을 서로 바꾸는 <code>swap</code> 함수를 직접 만들고(TODO 1), <code>main</code>에서 호출해(TODO 2) 값을 바꾸세요. 매개변수가 포인터이므로 함수 안에서는 <code>*a</code>, <code>*b</code>로 값을 읽고 쓰고, 호출할 때는 변수의 주소(<code>&amp;x</code>)를 넘깁니다.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+
+// TODO 1: swap 함수를 여기에 작성
+//  - 매개변수: 정수 변수의 주소(int 포인터) 2개
+//  - 리턴값: 없음(void)
+//  - 하는 일: 두 포인터가 가리키는 변수의 값을 서로 바꾸기
+
+int main(void) {
+    int x = 10, y = 20;
+    printf(&quot;바꾸기 전: x=%d, y=%d\n&quot;, x, y);
+
+    // TODO 2: swap 함수를 호출해 x와 y의 값을 서로 바꾸기
+
+    printf(&quot;바꾼 후: x=%d, y=%d\n&quot;, x, y);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>바꾸기 전: x=10, y=20
+바꾼 후: x=20, y=10</pre></div></div><h2>Part C. 라이브러리 함수 호출하기 (문제 11~20)</h2><p>C가 미리 만들어 둔 라이브러리 함수를 호출하는 문제입니다. 함수를 만들 필요 없이 <code>#include</code>로 헤더를 포함하고 호출만 하면 됩니다. <code>// TODO</code> 부분만 채우세요. 18~20번은 난수를 쓰므로 실행할 때마다 결과가 달라집니다.</p><table><tr><th>헤더</th><th>사용하는 함수</th><th>문제</th></tr><tr><td><code>math.h</code></td><td><code>sqrt</code>, <code>pow</code>, <code>floor</code>, <code>ceil</code>, <code>fabs</code>, <code>sin</code>, <code>cos</code></td><td>11~17, 20</td></tr><tr><td><code>stdlib.h</code>, <code>time.h</code></td><td><code>rand</code>, <code>srand</code>, <code>time</code></td><td>18~20</td></tr></table><div class="prob"><h3><span class="no">문제 11.</span>제곱근 구하기 (sqrt)</h3><p><code>sqrt(x)</code>는 x의 제곱근을 돌려줍니다. 실수 하나를 입력받아 제곱근을 출력하세요.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main(void) {
+    double x, result = 0;
+    scanf(&quot;%lf&quot;, &amp;x);
+
+    // TODO: sqrt 함수를 호출해 x의 제곱근을 result에 저장
+
+    printf(&quot;제곱근: %.2f\n&quot;, result);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>2
+제곱근: 1.41</pre></div></div><div class="prob"><h3><span class="no">문제 12.</span>거듭제곱 구하기 (pow)</h3><p><code>pow(a, b)</code>는 a의 b제곱을 돌려줍니다. 두 수를 입력받아 거듭제곱을 출력하세요.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main(void) {
+    double base, exp, result = 0;
+    scanf(&quot;%lf %lf&quot;, &amp;base, &amp;exp);
+
+    // TODO: pow 함수를 호출해 base의 exp제곱을 result에 저장
+
+    printf(&quot;결과: %.0f\n&quot;, result);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>2 10
+결과: 1024</pre></div></div><div class="prob"><h3><span class="no">문제 13.</span>내림과 올림 (floor, ceil)</h3><p><code>floor(x)</code>는 소수점 아래를 버린 값을, <code>ceil(x)</code>는 소수점 아래를 올린 값을 돌려줍니다. 실수 하나를 입력받아 두 값을 출력하세요.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main(void) {
+    double x, down = 0, up = 0;
+    scanf(&quot;%lf&quot;, &amp;x);
+
+    // TODO 1: floor 함수를 호출해 x를 내림한 값을 down에 저장
+
+    // TODO 2: ceil 함수를 호출해 x를 올림한 값을 up에 저장
+
+    printf(&quot;내림: %.1f\n&quot;, down);
+    printf(&quot;올림: %.1f\n&quot;, up);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>3.7
+내림: 3.0
+올림: 4.0</pre></div></div><div class="prob"><h3><span class="no">문제 14.</span>두 수의 차이 (fabs)</h3><p><code>fabs(x)</code>는 실수 x의 절댓값을 돌려줍니다. 두 실수를 입력받아, 어느 쪽이 크든 항상 양수로 차이를 출력하세요.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main(void) {
+    double a, b, diff = 0;
+    scanf(&quot;%lf %lf&quot;, &amp;a, &amp;b);
+
+    // TODO: fabs 함수를 호출해 a - b의 절댓값을 diff에 저장
+
+    printf(&quot;두 수의 차이: %.1f\n&quot;, diff);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>3.5 10
+두 수의 차이: 6.5</pre></div></div><div class="prob"><h3><span class="no">문제 15.</span>직각삼각형의 빗변 (pow, sqrt)</h3><p>직각삼각형의 두 변 a, b를 입력받아 빗변의 길이를 출력하세요. 빗변은 (a의 제곱 + b의 제곱)의 제곱근입니다.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main(void) {
+    double a, b, sum = 0, c = 0;
+    scanf(&quot;%lf %lf&quot;, &amp;a, &amp;b);
+
+    // TODO 1: pow 함수를 두 번 호출해 a의 제곱 + b의 제곱을 sum에 저장
+
+    // TODO 2: sqrt 함수를 호출해 sum의 제곱근을 c에 저장
+
+    printf(&quot;빗변의 길이: %.1f\n&quot;, c);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>3 4
+빗변의 길이: 5.0</pre></div></div><div class="prob"><h3><span class="no">문제 16.</span>사인과 코사인 (sin, cos)</h3><p><code>sin</code>과 <code>cos</code>는 각도를 라디안으로 받습니다. 각도(도)를 입력받아 라디안으로 바꾸는 코드는 주어져 있습니다. 사인 값과 코사인 값을 구해 출력하세요.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main(void) {
+    double pi = 3.1415926535;
+    double degree, rad, s = 0, c = 0;
+    scanf(&quot;%lf&quot;, &amp;degree);
+
+    rad = degree * pi / 180.0;   // 도(degree)를 라디안으로 변환
+
+    // TODO 1: sin 함수를 호출해 rad의 사인 값을 s에 저장
+
+    // TODO 2: cos 함수를 호출해 rad의 코사인 값을 c에 저장
+
+    printf(&quot;sin: %.2f\n&quot;, s);
+    printf(&quot;cos: %.2f\n&quot;, c);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>30
+sin: 0.50
+cos: 0.87</pre></div></div><div class="prob"><h3><span class="no">문제 17.</span>택시 몇 대가 필요할까 (ceil)</h3><p>택시 한 대에 4명이 탑니다. 인원수를 입력받아 필요한 택시 수를 출력하세요. 10명이면 2.5대가 아니라 3대가 필요하므로 올림을 사용합니다.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main(void) {
+    int people;
+    double taxis = 0;
+    scanf(&quot;%d&quot;, &amp;people);
+
+    // TODO: ceil 함수를 호출해 people / 4.0 을 올림한 값을 taxis에 저장
+
+    printf(&quot;필요한 택시: %.0f대\n&quot;, taxis);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시</div><pre>10
+필요한 택시: 3대</pre></div></div><div class="prob"><h3><span class="no">문제 18.</span>주사위 던지기 (rand)</h3><p><code>rand()</code>는 호출할 때마다 임의의 정수(난수)를 돌려줍니다. 1부터 6 사이의 주사위 눈을 하나 만들어 출력하세요. 입력은 없습니다.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+int main(void) {
+    int dice = 0;
+
+    unsigned seed = (unsigned)time(NULL);
+    srand(seed);   // 실행할 때마다 다른 난수가 나오게 준비
+
+    // TODO: rand 함수를 호출해 1~6 사이의 수를 dice에 저장 (rand() % 6 은 0~5)
+
+    printf(&quot;주사위: %d\n&quot;, dice);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시 (실행할 때마다 결과가 달라집니다)</div><pre>주사위: 4</pre></div></div><div class="prob"><h3><span class="no">문제 19.</span>동전 10번 던지기 (rand)</h3><p>동전을 10번 던져 앞면과 뒷면이 나온 횟수를 출력하세요. 난수가 0이면 앞면, 1이면 뒷면입니다. 입력은 없습니다.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+int main(void) {
+    int coin = 0, heads = 0, tails = 0;
+
+    unsigned seed = (unsigned)time(NULL);
+    srand(seed);
+
+    for (int i = 0; i &lt; 10; i++) {
+        // TODO: rand 함수를 호출해 0 또는 1을 coin에 저장
+
+        if (coin == 0)
+            heads++;
+        else
+            tails++;
+    }
+
+    printf(&quot;앞면: %d\n&quot;, heads);
+    printf(&quot;뒷면: %d\n&quot;, tails);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시 (실행할 때마다 결과가 달라집니다)</div><pre>앞면: 4
+뒷면: 6</pre></div></div><div class="prob"><h3><span class="no">문제 20.</span>주사위 두 개의 차이 (rand, fabs)</h3><p>주사위 두 개를 던져 각각의 눈과 두 눈의 차이를 출력하세요. 여러 헤더의 함수를 함께 사용합니다. 입력은 없습니다.</p><div class="codebox "><div class="cb-head"><span>main.c</span><button type="button" class="copy-btn" aria-label="코드 복사"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cb-txt">복사</span></button></div><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+#include &lt;math.h&gt;
+
+int main(void) {
+    int a = 0, b = 0;
+    double diff = 0;
+
+    unsigned seed = (unsigned)time(NULL);
+    srand(seed);
+
+    // TODO 1: rand 함수를 호출해 1~6 사이의 수를 a에 저장
+
+    // TODO 2: rand 함수를 호출해 1~6 사이의 수를 b에 저장
+
+    // TODO 3: fabs 함수를 호출해 a - b의 절댓값을 diff에 저장
+
+    printf(&quot;주사위 1: %d\n&quot;, a);
+    printf(&quot;주사위 2: %d\n&quot;, b);
+    printf(&quot;두 눈의 차이: %.0f\n&quot;, diff);
+    return 0;
+}
+</code></pre></div><div class="exbox"><div class="ex-head">실행 예시 (실행할 때마다 결과가 달라집니다)</div><pre>주사위 1: 6
+주사위 2: 2
+두 눈의 차이: 4</pre></div></div></div><script>
+(function(){
+  function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+  function copy(text){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text).then(function(){return true;},function(){return fallback(text);});}
+    return Promise.resolve(fallback(text));
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.copy-btn');if(!b)return;
+    var box=b.closest('.codebox');var text=box.querySelector('pre code').textContent;
+    var t=b.querySelector('.cb-txt');
+    copy(text).then(function(ok){
+      t.textContent=ok?'복사됨':'복사 실패(직접 선택해 복사하세요)';b.classList.toggle('done',ok);
+      setTimeout(function(){t.textContent='복사';b.classList.remove('done');},1800);
+    });
+  });
+})();
+</script></body></html>
